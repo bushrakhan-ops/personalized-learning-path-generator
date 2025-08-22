@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>🎓 Personalized Learning Path</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="theme-toggle">
+    <button id="darkModeBtn">🌙 Dark Mode</button>
+  </div>
+
+  <div class="container">
+    <h4>🚀 Personalized Learning Path Generator 🚀</h4>
+   
+
+    <form id="quizForm" action="php/process.php" method="post">
+      <input type="text" name="name" id="username" placeholder=" name" required>
+      <input type="text" name="emial" placeholder="email id" required>
+     
+      </form>
+      <button type="submit" onClick="goToHome1()">✨ log in</button>
+    Don't have an account? 
+    <button  onclick="oncreate()"> create account</button>
+</div>
+
+  <script src="main.js"></script>
+</body>
+</html>

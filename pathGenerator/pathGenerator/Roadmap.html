@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Learning Roadmap</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      text-align: center;
+      padding: 20px;
+    }
+
+    h2 {
+      font-size: 28px;
+      margin-bottom: 20px;
+      color: #00e5ff;
+      text-shadow: 0 0 10px #00e5ff;
+    }
+
+    .card {
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 16px;
+      padding: 20px;
+      margin: 20px auto;
+      width: 80%;
+      max-width: 800px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    }
+
+    select {
+      padding: 10px;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    .roadmap-step {
+      margin: 12px 0;
+      padding: 15px;
+      border-left: 5px solid #00e5ff;
+      background: #1a2238;
+      border-radius: 8px;
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    .roadmap-step:hover {
+      transform: scale(1.02);
+      box-shadow: 0 0 15px #00e5ff;
+    }
+
+    .completed {
+      border-color: limegreen;
+      color: limegreen;
+      text-decoration: line-through;
+    }
+
+    input[type="checkbox"] {
+      margin-right: 10px;
+      transform: scale(1.2);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>📍 Personalized Learning Roadmap</h2>
+
+  <div class="card">
+    <h3>Choose Your Learning Path</h3>
+    <select id="languageSelect" onchange="generateRoadmap()">
+      <option value="">-- Select a Skill --</option>
+      <option value="python">🐍 Python</option>
+      <option value="java">☕ Java</option>
+      <option value="web">🌐 Web Development</option>
+      <option value="dsa">📊 Data Structures & Algorithms</option>
+    </select>
+
+    <div id="roadmapContainer"></div>
+  </div>
+
+  <script>
+    const roadmaps = {
+      python: [
+        "Learn Python Basics (Variables, Data Types)",
+        "Control Structures (Loops, Conditions)",
+        "Functions & Modules",
+        "Object-Oriented Programming",
+        "Popular Libraries (NumPy, Pandas, Matplotlib)",
+        "Build Mini Projects"
+      ],
+      java: [
+        "Java Basics (Variables, Data Types, Operators)",
+        "Control Flow (Loops, If-Else)",
+        "OOP in Java (Classes, Objects, Inheritance)",
+        "Collections Framework",
+        "Exception Handling & File I/O",
+        "Build Java Project"
+      ],
+      web: [
+        "HTML Fundamentals",
+        "CSS Styling & Layouts",
+        "JavaScript Basics",
+        "Frontend Frameworks (React/Angular)",
+        "Backend Basics (Node.js, Express)",
+        "Build a Portfolio Website"
+      ],
+      dsa: [
+        "Time & Space Complexity",
+        "Arrays & Strings",
+        "Linked Lists & Stacks",
+        "Queues & Trees",
+        "Graphs & Recursion",
+        "Solve 100+ DSA Problems"
+      ]
+    };
+
+    function generateRoadmap() {
+      const container = document.getElementById("roadmapContainer");
+      container.innerHTML = ""; // reset
+
+      const lang = document.getElementById("languageSelect").value;
+      if (!lang) return;
+
+      roadmaps[lang].forEach((step, index) => {
+        const stepDiv = document.createElement("div");
+        stepDiv.className = "roadmap-step";
+        stepDiv.innerHTML = `
+          <input type="checkbox" id="step${index}" onchange="toggleStep(this)">
+          <label for="step${index}"> ${step} </label>
+        `;
+        container.appendChild(stepDiv);
+      });
+    }
+
+    function toggleStep(checkbox) {
+      const parent = checkbox.parentElement;
+      if (checkbox.checked) {
+        parent.classList.add("completed");
+      } else {
+        parent.classList.remove("completed");
+      }
+    }
+  </script>
+</body>
+</html>

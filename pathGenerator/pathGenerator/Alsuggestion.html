@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AI Suggestions - PathFinder</title>
+  <link rel="stylesheet" href="ai-suggestions.css" />
+</head>
+<body>
+  <header>
+    <h1>PathFinder</h1>
+    <nav>
+      <a href="dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="logout.html">Logout</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="suggestions">
+      <h2>AI Suggestions</h2>
+      <p class="description">Get personalized AI suggestions based on your learning progress and goals.</p>
+
+      <form id="suggestionForm">
+        <label for="goal">Your Learning Goal:</label>
+        <input type="text" id="goal" name="goal" placeholder="e.g., Become a frontend developer" required />
+
+        <label for="experience">Your Experience Level:</label>
+        <select id="experience" name="experience">
+          <option value="beginner">Beginner</option>
+          <option value="intermediate">Intermediate</option>
+          <option value="advanced">Advanced</option>
+        </select>
+
+        <button type="submit">Get Suggestions</button>
+      </form>
+
+      <div id="results" class="results"></div>
+    </section>
+  </main>
+
+  <script>
+    document.getElementById('suggestionForm').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const goal = document.getElementById('goal').value;
+      const experience = document.getElementById('experience').value;
+
+      const suggestions = `
+        <h3>Suggestions for You:</h3>
+        <ul>
+          <li>Based on your goal "<strong>${goal}</strong>", start with a structured roadmap.</li>
+          <li>As a <strong>${experience}</strong>, we recommend focusing on key foundational topics first.</li>
+          <li>Use quizzes weekly to track your progress.</li>
+          <li>Watch curated videos and complete exercises tailored to your level.</li>
+        </ul>
+      `;
+      document.getElementById('results').innerHTML = suggestions;
+    });
+  </script>
+</body>
+
+/* General Reset & Theme */
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+body {
+  background-color: #0a0a23;
+  color: #ffffff;
+}
+
+/* Header Styling */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #1a1a40;
+  padding: 20px 40px;
+  border-bottom: 1px solid #60f0f433;
+}
+
+header h1 {
+  color: #60f0f4;
+  font-size: 1.8rem;
+}
+
+nav a {
+  color: #60f0f4;
+  text-decoration: none;
+  margin-left: 25px;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+nav a:hover {
+  color: #ffffff;
+}
+
+/* Main Container */
+.container {
+  max-width: 800px;
+  margin: 40px auto;
+  background-color: #1f1f3d;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 0 20px rgba(96, 240, 244, 0.2);
+  border: 1px solid rgba(96, 240, 244, 0.2);
+}
+
+/* Section Title */
+.suggestions h2 {
+  color: #60f0f4;
+  font-size: 28px;
+  margin-bottom: 10px;
+}
+
+.description {
+  color: #b2ebf2;
+  margin-bottom: 20px;
+  font-size: 16px;
+}
+
+/* Form Styles */
+form label {
+  display: block;
+  margin: 15px 0 6px;
+  font-weight: bold;
+  color: #e0f7fa;
+}
+
+form input,
+form select {
+  width: 100%;
+  padding: 12px;
+  background-color: #2a2a5a;
+  border: 1px solid #60f0f433;
+  color: #ffffff;
+  border-radius: 6px;
+  font-size: 15px;
+}
+
+form button {
+  padding: 12px 25px;
+  background-color: #60f0f4;
+  color: #000;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
+}
+
+form button:hover {
+  background-color: #4dd0d4;
+}
+
+/* Suggestions Result */
+.results {
+  margin-top: 30px;
+  background-color: #2a2a5a;
+  padding: 20px;
+  border-radius: 10px;
+  color: #ffffff;
+  box-shadow: 0 0 10px rgba(96, 240, 244, 0.1);
+}
+
+.results h3 {
+  color: #60f0f4;
+  margin-bottom: 10px;
+}
+
+.results ul {
+  list-style: inside square;
+  line-height: 1.6;
+}
+</style>
+</html>

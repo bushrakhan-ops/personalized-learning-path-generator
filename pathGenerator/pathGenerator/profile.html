@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile - PathFinder</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #0d0f1a;
+      color: #e0f7fa;
+    }
+
+    /* Navbar */
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background: #0a0c16;
+      box-shadow: 0 2px 15px rgba(0, 255, 255, 0.2);
+    }
+    .navbar h2 {
+      color: #00e5ff;
+      margin: 0;
+    }
+    .navbar a {
+      color: #00e5ff;
+      margin-left: 20px;
+      text-decoration: none;
+      font-weight: 500;
+      transition: 0.3s;
+    }
+    .navbar a:hover { color: #ffffff; }
+
+    /* Profile Container */
+    .profile-container {
+      max-width: 900px;
+      margin: 40px auto;
+      background: rgba(13, 19, 34, 0.9);
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0px 0px 25px rgba(0, 229, 255, 0.2);
+    }
+
+    .profile-header {
+      text-align: center;
+      margin-bottom: 30px;
+    }
+    .profile-header img {
+      width: 130px;
+      height: 130px;
+      border-radius: 50%;
+      border: 3px solid #00e5ff;
+      box-shadow: 0px 0px 15px rgba(0, 229, 255, 0.4);
+      object-fit: cover;
+    }
+    .profile-header h3 {
+      margin-top: 15px;
+      font-size: 1.6rem;
+      color: #00e5ff;
+    }
+    .profile-header p { color: #aaa; font-size: 0.9rem; }
+
+    /* Upload button */
+    .upload-btn {
+      margin-top: 12px;
+      font-size: 0.85rem;
+      cursor: pointer;
+      color: #00e5ff;
+      background: transparent;
+      border: none;
+      display: block;
+    }
+    .upload-btn:hover { text-decoration: underline; }
+    input[type="file"] { display: none; }
+
+    /* Profile Details */
+    .profile-details { margin-top: 20px; }
+    .detail-card {
+      background: #151a2b;
+      margin: 15px 0;
+      padding: 15px 20px;
+      border-radius: 12px;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.1);
+      transition: 0.3s;
+    }
+    .detail-card:hover {
+      box-shadow: 0 0 18px rgba(0, 229, 255, 0.3);
+      transform: scale(1.02);
+    }
+    .detail-card h4 { margin: 0 0 5px; color: #00e5ff; }
+    .detail-card p { margin: 0; color: #ccc; font-size: 0.95rem; }
+
+    /* Progress Bar */
+    .progress-bar {
+      width: 100%;
+      background: #1c2238;
+      border-radius: 10px;
+      overflow: hidden;
+      height: 15px;
+      margin-top: 8px;
+    }
+    .progress {
+      height: 100%;
+      background: linear-gradient(45deg, #00e5ff, #0099ff);
+      width: 60%;
+    }
+
+    /* Badges */
+    .badges {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+      flex-wrap: wrap;
+    }
+    .badge {
+      padding: 6px 12px;
+      border-radius: 20px;
+      background: #0a0c16;
+      border: 1px solid #00e5ff;
+      font-size: 0.8rem;
+      box-shadow: 0 0 8px rgba(0, 229, 255, 0.2);
+    }
+
+    /* Stats */
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+    .stat-card {
+      flex: 1 1 30%;
+      background: #151a2b;
+      margin: 10px;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      box-shadow: 0 0 12px rgba(0, 229, 255, 0.1);
+    }
+    .stat-card h2 { color: #00e5ff; margin: 0; }
+    .stat-card p { color: #ccc; }
+
+    /* Edit Button */
+    .edit-btn {
+      display: block;
+      width: 220px;
+      margin: 30px auto 0;
+      padding: 12px;
+      background: linear-gradient(45deg, #00e5ff, #0099ff);
+      border: none;
+      border-radius: 25px;
+      font-size: 1rem;
+      font-weight: bold;
+      color: #0d0f1a;
+      cursor: pointer;
+      box-shadow: 0px 0px 15px rgba(0, 229, 255, 0.4);
+      transition: 0.3s;
+    }
+    .edit-btn:hover {
+      transform: scale(1.05);
+      background: linear-gradient(45deg, #0099ff, #00e5ff);
+    }
+
+    /* Modal Popup */
+    .modal {
+      display: none;
+      position: fixed;
+      z-index: 1000;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      background: rgba(0, 0, 0, 0.8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-content {
+      background: #151a2b;
+      padding: 25px;
+      border-radius: 12px;
+      width: 400px;
+      box-shadow: 0 0 20px rgba(0, 229, 255, 0.3);
+    }
+    .modal-content h3 { margin-bottom: 15px; color: #00e5ff; }
+    .modal-content input, .modal-content select {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 8px;
+      border: none;
+      outline: none;
+    }
+    .modal-content button {
+      width: 100%;
+      margin-top: 15px;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      background: linear-gradient(45deg, #00e5ff, #0099ff);
+      color: #0d0f1a;
+    }
+    .close-btn { margin-top: 10px; background: #333; color: white; }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <div class="navbar">
+    <h2>PathFinder</h2>
+    <div>
+      <a href="Dashboard.html">Dashboard</a>
+      <a href="profile.html">Profile</a>
+      <a href="login.html">Logout</a>
+    </div>
+  </div>
+
+  <!-- Profile Section -->
+  <div class="profile-container">
+    <div class="profile-header">
+      <img id="profile-pic" src="https://via.placeholder.com/120" alt="User Profile Picture">
+      <h3 id="name">USERNAME</h3>
+      <p>Student | Learner | Tech Enthusiast</p>
+
+      <!-- Upload from Device -->
+      <label class="upload-btn" for="uploadPic">📂 Upload from Device</label>
+      <input type="file" id="uploadPic" accept="image/*">
+
+      <!-- Take a Photo -->
+      <label class="upload-btn" for="cameraPic">📷 Take a Photo</label>
+      <input type="file" id="cameraPic" accept="image/*" capture="camera">
+    </div>
+
+    <div class="profile-details">
+      <div class="detail-card">
+        <h4>Email</h4>
+        <p id="email">XYZ@example.com</p>
+      </div>
+      <div class="detail-card">
+        <h4>Username</h4>
+        <p id="username">USERNAME123</p>
+      </div>
+      <div class="detail-card">
+        <h4>Learning Goal</h4>
+        <p id="goal">Master Data Structures & Algorithms</p>
+      </div>
+      <div class="detail-card">
+        <h4>Progress & Level</h4>
+        <p id="level">Intermediate</p>
+        <div class="progress-bar"><div class="progress" id="progress"></div></div>
+      </div>
+      <div class="detail-card">
+        <h4>Badges & Achievements</h4>
+        <div class="badges">
+          <span class="badge">🏆 Quiz Master</span>
+          <span class="badge">🚀 Fast Learner</span>
+          <span class="badge">📚 Consistent</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats">
+      <div class="stat-card">
+        <h2>12</h2>
+        <p>Quizzes Taken</p>
+      </div>
+      <div class="stat-card">
+        <h2>5</h2>
+        <p>Roadmaps Completed</p>
+      </div>
+      <div class="stat-card">
+        <h2>25</h2>
+        <p>Resources Viewed</p>
+      </div>
+    </div>
+
+    <button class="edit-btn" onclick="openModal()">Edit Profile</button>
+  </div>
+
+  <!-- Modal for Editing -->
+  <div class="modal" id="editModal">
+    <div class="modal-content">
+      <h3>Edit Profile</h3>
+      <input type="text" id="editName" placeholder="Enter Name">
+      <input type="email" id="editEmail" placeholder="Enter Email">
+      <input type="text" id="editUsername" placeholder="Enter Username">
+      <input type="text" id="editGoal" placeholder="Learning Goal">
+      <select id="editLevel">
+        <option>Beginner</option>
+        <option>Intermediate</option>
+        <option>Advanced</option>
+        <option>Pro</option>
+      </select>
+      <button onclick="saveProfile()">Save</button>
+      <button class="close-btn" onclick="closeModal()">Cancel</button>
+    </div>
+  </div>
+
+  <script>
+    const modal = document.getElementById("editModal");
+
+    function openModal() { modal.style.display = "flex"; }
+    function closeModal() { modal.style.display = "none"; }
+
+    const profilePic = document.getElementById("profile-pic");
+    const uploadInput = document.getElementById("uploadPic");
+    const cameraInput = document.getElementById("cameraPic");
+
+    function previewImage(inputElement) {
+      const file = inputElement.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(e) {
+          profilePic.src = e.target.result;
+        }
+        reader.readAsDataURL(file);
+      }
+    }
+
+    uploadInput.addEventListener("change", function() { previewImage(this); });
+    cameraInput.addEventListener("change", function() { previewImage(this); });
+
+    function saveProfile() {
+      document.getElementById("name").innerText = document.getElementById("editName").value || "USERNAME";
+      document.getElementById("email").innerText = document.getElementById("editEmail").value || "XYZ@example.com";
+      document.getElementById("username").innerText = document.getElementById("editUsername").value || "USERNAME123";
+      document.getElementById("goal").innerText = document.getElementById("editGoal").value || "Master Data Structures & Algorithms";
+      const level = document.getElementById("editLevel").value;
+      document.getElementById("level").innerText = level;
+
+      const progress = document.getElementById("progress");
+      if(level === "Beginner") progress.style.width = "20%";
+      if(level === "Intermediate") progress.style.width = "60%";
+      if(level === "Advanced") progress.style.width = "80%";
+      if(level === "Pro") progress.style.width = "100%";
+
+      closeModal();
+    }
+  </script>
+
+</body>
+</html>

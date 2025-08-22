@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learning Resources</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Basic Reset */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Roboto', sans-serif;
+    }
+
+    body {
+      background-color: #0d1b2a;
+      color: #e0f7fa;
+      line-height: 1.6;
+    }
+
+    header {
+      background: transparent;
+      text-align: center;
+      padding: 2rem 1rem;
+    }
+
+    header h1 {
+      font-size: 2.5rem;
+      color: #00ffff;
+      margin-bottom: 0.5rem;
+    }
+
+    header p {
+      font-size: 1.1rem;
+      color: #b0e0e6;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 2rem auto;
+      padding: 0 1rem;
+    }
+
+    .section-title {
+      text-align: center;
+      margin: 2rem 0 1rem;
+      font-size: 1.8rem;
+      color: #00ffff;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+
+    .card {
+      background: #1b263b;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 0 15px rgba(0, 255, 255, 0.1);
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+    }
+
+    .card h3 {
+      color: #00ffff;
+      margin-bottom: 0.5rem;
+    }
+
+    .card p {
+      color: #cdeef3;
+      font-size: 0.95rem;
+      margin-bottom: 1rem;
+    }
+
+    .card a {
+      display: inline-block;
+      text-decoration: none;
+      color: #0d1b2a;
+      background: #00ffff;
+      padding: 0.5rem 1rem;
+      border-radius: 5px;
+      font-weight: bold;
+      transition: background 0.3s;
+    }
+
+    .card a:hover {
+      background: #66fcf1;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Learning Resources</h1>
+    <p>Access curated tutorials, videos, and exercises to learn faster</p>
+  </header>
+
+  <div class="container">
+    <!-- Tutorials Section -->
+    <h2 class="section-title">Tutorials</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>HTML Basics</h3>
+        <p>Learn the foundation of web development with our HTML tutorials.</p>
+        <a href="#">Access Tutorial</a>
+      </div>
+      <div class="card">
+        <h3>CSS Styling</h3>
+        <p>Master CSS to design beautiful and responsive web pages.</p>
+        <a href="#">Access Tutorial</a>
+      </div>
+      <div class="card">
+        <h3>JavaScript Fundamentals</h3>
+        <p>Start programming dynamic behavior into websites using JavaScript.</p>
+        <a href="#">Access Tutorial</a>
+      </div>
+    </div>
+
+    <!-- Videos Section -->
+    <h2 class="section-title">Videos</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>CSS Animations</h3>
+        <p>Watch our video lessons on creating smooth animations with CSS.</p>
+        <a href="#">Watch Video</a>
+      </div>
+      <div class="card">
+        <h3>JavaScript DOM</h3>
+        <p>Learn how to manipulate web page content dynamically.</p>
+        <a href="#">Watch Video</a>
+      </div>
+      <div class="card">
+        <h3>Responsive Design</h3>
+        <p>Understand how to make web pages look great on all devices.</p>
+        <a href="#">Watch Video</a>
+      </div>
+    </div>
+
+    <!-- Exercises Section -->
+    <h2 class="section-title">Exercises</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>HTML Practice</h3>
+        <p>Test your HTML skills with interactive exercises.</p>
+        <a href="#">Start Exercise</a>
+      </div>
+      <div class="card">
+        <h3>CSS Challenges</h3>
+        <p>Apply your CSS knowledge through fun challenges.</p>
+        <a href="#">Start Exercise</a>
+      </div>
+      <div class="card">
+        <h3>JavaScript Problems</h3>
+        <p>Solve problems and enhance your JavaScript coding skills.</p>
+        <a href="#">Start Exercise</a>
+      </div>
+    </div>
+  </div>
+
+</body>
+</html>
